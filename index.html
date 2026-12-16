@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#191919"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Edelmetallhandel Franken · Belege</title><link rel="stylesheet" href="style.css?v=30"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#191919"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Edelmetallhandel Franken · Belege</title><link rel="stylesheet" href="style.css?v=32"></head>
 <body>
-<header><div class="brand"><img src="icon.png" alt=""><div><strong>Edelmetallhandel Franken</strong><small>Belegverwaltung · Version 3.0</small></div></div></header>
+<header><div class="brand"><img src="icon.png" alt=""><div><strong>Edelmetallhandel Franken</strong><small>Belegverwaltung · Version 3.2</small></div></div></header>
 <nav aria-label="Bereiche"><button data-tab="dashboard" class="active">Übersicht</button><button data-tab="capture">Beleg erfassen</button><button data-tab="archive">Archiv</button><button data-tab="documents">Formulare</button><button data-tab="settings">Sicherung</button></nav>
 <main>
 <section id="dashboard" class="screen">
@@ -26,7 +26,6 @@
 <label>Rechnungsnummer<input name="invoice" maxlength="100"></label>
 <label>Brutto (€)<input name="gross" type="number" min="0" step="0.01" required inputmode="decimal"></label>
 <label>Umsatzsteuer laut Beleg (€)<input name="tax" type="number" min="0" step="0.01" required inputmode="decimal"></label>
-<label>Netto (berechnet)<output id="netCalc">—</output></label>
 <label>Kategorie<select name="category" id="category" required></select></label>
 <label>Zahlungsstatus<select name="status"><option>Bezahlt</option><option>Offen</option></select></label>
 <label>Zahlungsart<select name="payment"><option>Geschäftskonto</option><option>Privat bezahlt</option><option>Bar</option><option>Sonstige</option></select></label>
@@ -38,7 +37,7 @@
 </form></div></section>
 <section id="archive" class="screen" hidden>
 <div class="intro"><div><h1>Rechnungsarchiv</h1><p id="archiveYear"></p></div><button class="primary" data-tab="capture">+ Beleg hinzufügen</button></div>
-<div class="panel"><div class="grid filters"><label>Suche<input id="search" placeholder="Lieferant, Nummer, Notiz"></label><label>Kategorie<select id="filter"><option value="">Alle Kategorien</option></select></label><label>Monat<input id="month" type="month"></label><button class="secondary" id="clearFilters">Filter zurücksetzen</button></div>
+<div class="panel"><div class="grid filters"><label>Suche<input id="search" placeholder="Lieferant, Nummer, Notiz"></label><label>Kategorie<select id="filter"><option value="">Alle Kategorien</option></select></label><label>Monat<input id="month" type="month"></label><label>Sortierung nach Rechnungsdatum<select id="sortOrder"><option value="newest">Neueste zuerst</option><option value="oldest">Älteste zuerst</option></select></label><button class="secondary" id="clearFilters">Filter zurücksetzen</button></div>
 <div class="actions"><button id="printOverview">Übersicht drucken / PDF</button><button id="csvExport" class="secondary">CSV für Excel</button><button id="mailExport" class="secondary">E-Mail vorbereiten</button></div><div id="archiveTotal"></div><div id="entries"></div></div>
 </section>
 <section id="documents" class="screen" hidden>
@@ -59,5 +58,5 @@
 <dialog id="viewer"><div class="viewerHead"><div><strong id="viewTitle">Originaldatei</strong><small id="viewInfo"></small></div><button class="secondary" id="viewClose" aria-label="Vorschau schließen">Schließen ×</button></div>
 <div class="viewerTools"><button id="zoomOut" class="secondary">−</button><button id="zoomReset" class="secondary">100 %</button><button id="zoomIn" class="secondary">+</button><button id="viewDownload">Herunterladen</button><button id="viewShare" class="secondary">Teilen</button><button id="viewPrint" class="secondary">Drucken</button></div><p id="viewStatus" role="status"></p><div id="viewArea"></div></dialog>
 <div id="printRoot" hidden></div><div id="toast" role="status" hidden></div>
-<script src="app.js?v=30"></script><script src="ocr.js?v=30"></script><script src="forms.js?v=30"></script><script src="viewer.js?v=30"></script>
+<script src="app.js?v=32"></script><script src="ocr.js?v=32"></script><script src="forms.js?v=32"></script><script src="viewer.js?v=32"></script>
 </body></html>

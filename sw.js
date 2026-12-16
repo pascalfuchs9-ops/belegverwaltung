@@ -1,5 +1,5 @@
-const CACHE='belege-v30';
-const FILES=['./','./index.html','./manifest.json','./icon.png','./style.css?v=30','./app.js?v=30','./ocr.js?v=30','./forms.js?v=30','./viewer.js?v=30','./pdf-lib.js','./pdf.min.mjs','./pdf.worker.min.mjs','./verkaufsrechnung.pdf','./ankaufsbeleg.pdf','./gwg.pdf'];
+const CACHE='belege-v32';
+const FILES=['./','./index.html','./manifest.json','./icon.png','./style.css?v=32','./app.js?v=32','./ocr.js?v=32','./forms.js?v=32','./viewer.js?v=32','./pdf-lib.js','./pdf.min.mjs','./pdf.worker.min.mjs','./verkaufsrechnung.pdf','./ankaufsbeleg.pdf','./gwg.pdf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('belege-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{let c=await caches.open(CACHE);if(e.request.mode==='navigate'){try{let r=await fetch(e.request,{cache:'no-store'});if(r.ok)await c.put('./index.html',r.clone());return r}catch{return await c.match('./index.html')||Response.error()}}let cached=await c.match(e.request);if(cached)return cached;try{let r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{return Response.error()}})())});
